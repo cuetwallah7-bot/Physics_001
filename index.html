@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>CUET Physics 2026 · Hard Mock Test · English Only</title>
+  <!-- Google Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+      background: #f4f7fc;
+      color: #0f172a;
+      transition: background 0.2s;
+      opacity: 0;
+      animation: fadeIn 0.4s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    body.dark {
+      background: #0b1120;
+      color: #e2e8f0;
+    }
+
+    body.dark .card {
+      background: #1e293b;
+      border-color: #334155;
+    }
+
+    body.dark .option-item {
+      background: #0f172a;
+      border-color: #334155;
+    }
+
+    body.dark .option-item.active-opt {
+      background: #064e3b;
+      border-color: #10b981;
+    }
+
+    body.dark .q-text {
+      background: #1e293b;
+      border-left-color: #f97316;
+    }
+
+    .app-header {
+      background: linear-gradient(135deg, #0b3b3f, #0f4e54);
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      color: white;
+    }
+
+    .logo h2 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .badge-user {
+      background: #1e6b66;
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 32px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+      border: 1px solid #eef2ff;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .card-header {
+      padding: 18px 20px;
+      background: white;
+      border-bottom: 1px solid #eef2ff;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    body.dark .card-header {
+      background: #1e293b;
+      border-bottom-color: #334155;
+    }
+
+    .btn-block {
+      width: 100%;
+      padding: 14px;
+      border-radius: 60px;
+      font-weight: 700;
+      border: none;
+      background: #0b3b3f;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 0.95rem;
+    }
+
+    .btn-block:active {
+      transform: scale(0.97);
+    }
+
+    .btn-outline {
+      background: white;
+      border: 1.5px solid #cbd5e1;
+      color: #1e293b;
+    }
+
+    body.dark .btn-outline {
+      background: #1e293b;
+      border-color: #475569;
+      color: #f1f5f9;
+    }
+
+    .input-group {
+      background: #f1f5f9;
+      border-radius: 60px;
+      padding: 4px 18px;
+      display: flex;
+      align-items: center;
+      margin: 20px 0;
+    }
+
+    .input-group input {
+      border: none;
+      background: transparent;
+      padding: 14px 12px;
+      font-size: 1rem;
+      flex: 1;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .q-text {
+      font-size: 1.1rem;
+      font-weight: 500;
+      line-height: 1.5;
+      background: #fef9e3;
+      padding: 20px;
+      border-radius: 28px;
+      margin: 16px 0;
+      border-left: 6px solid #f97316;
+    }
+
+    .option-item {
+      background: #f9fafc;
+      border-radius: 20px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border: 1px solid #e2e8f0;
+      cursor: pointer;
+      transition: 0.1s;
+    }
+
+    .option-item.active-opt {
+      background: #e6f7ec;
+      border-color: #0b3b3f;
+      border-left: 5px solid #0b3b3f;
+    }
+
+    /* REVIEW MODE specific styles */
+    .option-item.review-correct {
+      background: #d1fae5;
+      border-color: #10b981;
+      border-left: 5px solid #10b981;
+    }
+
+    .option-item.review-wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+      border-left: 5px solid #ef4444;
+    }
+
+    body.dark .option-item.review-correct {
+      background: #064e3b;
+      border-color: #34d399;
+    }
+
+    body.dark .option-item.review-wrong {
+      background: #7f1a1a;
+      border-color: #f87171;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .action-btn {
+      flex: 1;
+      padding: 12px 8px;
+      border-radius: 50px;
+      background: #f1f5f9;
+      border: none;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .primary-btn {
+      background: #0b3b3f;
+      color: white;
+    }
+
+    .timer-circle {
+      background: #0f172a;
+      padding: 8px 20px;
+      border-radius: 60px;
+      font-family: monospace;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #facc15;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      padding: 16px;
+    }
+
+    .pal-num {
+      background: #f1f5f9;
+      border-radius: 14px;
+      aspect-ratio: 1/1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.1s;
+    }
+
+    .pal-answered {
+      background: #10b981;
+      color: white;
+    }
+
+    .pal-marked {
+      background: #f59e0b;
+      color: white;
+    }
+
+    .pal-visited {
+      background: #94a3b8;
+      color: white;
+    }
+
+    .pal-current {
+      border: 3px solid #0b3b3f;
+      background: #e0e7ff;
+      transform: scale(1.02);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .legend {
+      display: flex;
+      justify-content: space-evenly;
+      padding: 12px;
+      border-top: 1px solid #eef2ff;
+      font-size: 0.7rem;
+    }
+
+    .analysis-box {
+      background: #eef2ff;
+      border-radius: 24px;
+      padding: 12px;
+      margin: 12px;
+    }
+
+    .notice-banner {
+      background: #fee2e2;
+      border-left: 6px solid #dc2626;
+      padding: 12px 16px;
+      border-radius: 20px;
+      margin-bottom: 18px;
+      font-weight: 600;
+      color: #991b1b;
+    }
+
+    body.dark .notice-banner {
+      background: #2d1a1a;
+      color: #fca5a5;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-header">
+  <div class="logo"><i class="fas fa-atom"></i><h2>CUET Physics 2026 · Hard Mock (EN)</h2></div>
+  <div style="display: flex; gap: 10px;">
+    <button id="darkModeToggle" style="background:rgba(255,255,255,0.15); border:none; color:white; padding:8px 12px; border-radius:40px;"><i class="fas fa-moon"></i></button>
+    <div class="badge-user" id="headerNameDisplay"><i class="fas fa-id-card"></i> Candidate</div>
+  </div>
+</div>
+
+<div class="container">
+  <!-- WELCOME PANEL -->
+  <div id="welcomePanel" class="card">
+    <div class="card-header" style="justify-content:center;"> NTA CUET Physics 2026 </div>
+    <div style="padding: 24px; text-align: center;">
+      <i class="fas fa-flask" style="font-size: 4rem; color:#0b3b3f;"></i>
+      <h3 style="margin: 16px 0;">Hard Level Mock Test 1 (40 MCQs)</h3>
+      <div class="notice-banner">
+        <i class="fas fa-exclamation-triangle"></i> NOTICE: Due to a technical update, this test is available in <strong>ENGLISH only</strong>. Test Code: <strong>PHY-HARD-2026</strong>
+      </div>
+      <div class="input-group"><i class="fas fa-user-pen"></i><input type="text" id="candidateNameField" placeholder="Enter Roll No. / Name" autocomplete="off"></div>
+      <button id="proceedToInstBtn" class="btn-block"><i class="fas fa-arrow-right"></i> Start Examination</button>
+      <div class="flex-btns" style="display: flex; gap: 12px; margin-top: 12px;">
+        <button id="viewLeaderboardBtn" class="btn-block btn-outline"><i class="fas fa-trophy"></i> Leaderboard</button>
+        <button id="resumeMockBtn" class="btn-block btn-outline hidden"><i class="fas fa-play-circle"></i> Resume Test</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSTRUCTIONS -->
+  <div id="instructionsPanel" class="card hidden">
+    <div class="card-header"><i class="fas fa-circle-info"></i> Exam Instructions</div>
+    <div style="padding: 20px;">
+      <ul style="margin-left: 20px; line-height: 1.8;">
+        <li><i class="fas fa-check-circle"></i> 40 Physics MCQs (Hard level, PYQ based)</li>
+        <li><i class="fas fa-ban"></i> Marking: +5 correct, -1 wrong</li>
+        <li><i class="fas fa-stopwatch"></i> Duration: 60 minutes · Auto-submit</li>
+        <li><i class="fas fa-mobile-alt"></i> Touch optimized, swipe left/right</li>
+        <li><i class="fas fa-lightbulb"></i> Hints & solution review after submission</li>
+      </ul>
+      <div class="action-row"><button id="confirmStartExam" class="action-btn primary-btn">I Agree & Start</button><button id="backToWelcomeBtn" class="action-btn">Cancel</button></div>
+    </div>
+  </div>
+
+  <!-- TEST PANEL (LIVE MODE) -->
+  <div id="testPanel" class="hidden">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+      <span style="background:white; padding:8px 16px; border-radius:60px; font-weight:600;"><i class="fas fa-list"></i> Q <span id="currentQno">1</span>/40</span>
+      <div class="timer-circle" id="liveTimer">60:00</div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span><i class="fas fa-book"></i> <span id="sectionLabel">Mechanics</span></span><span id="difficultyBadge" style="background:#fef3c7; padding:4px 12px; border-radius:40px;"> HARD</span></div>
+      <div class="question-panel" style="padding: 20px;">
+        <div id="chapterTag" class="chapter-tag" style="background:#0b3b3f; color:white; display:inline-block; padding:4px 14px; border-radius:40px; font-size:0.7rem;">Chapter</div>
+        <div id="questionText" class="q-text">Loading...</div>
+        <div id="optionsList"></div>
+        <div class="action-row">
+          <button id="prevQ" class="action-btn"><i class="fas fa-chevron-left"></i> Prev</button>
+          <button id="nextQ" class="action-btn">Next <i class="fas fa-chevron-right"></i></button>
+          <button id="markReview" class="action-btn" style="background:#fef3c7;"><i class="fas fa-flag"></i> Mark</button>
+          <button id="hintBtn" class="action-btn" style="background:#e0f2fe;"><i class="fas fa-lightbulb"></i> Hint</button>
+          <button id="clearOpt" class="action-btn"><i class="fas fa-eraser"></i> Clear</button>
+        </div>
+        <button id="saveAndNext" class="btn-block primary-btn"><i class="fas fa-save"></i> Save & Next</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"> Question Palette</div>
+      <div id="paletteGrid" class="palette-grid"></div>
+      <div class="legend"><span><span style="background:#10b981; width:14px; height:14px; display:inline-block; border-radius:4px;"></span> Answered</span><span><span style="background:#f59e0b;"></span> Marked</span><span><span style="background:#94a3b8;"></span> Visited</span></div>
+      <div class="analysis-box"><i class="fas fa-chart-line"></i> Attempted: <span id="attemptCount">0</span> | Unanswered: <span id="unansweredCount">40</span></div>
+      <div style="padding: 16px;"><button id="finalSubmit" class="btn-block" style="background:#dc2626;"><i class="fas fa-check-double"></i> Submit Exam</button><button id="saveProgressBtn" class="btn-block btn-outline" style="margin-top:8px;"><i class="fas fa-save"></i> Save Progress</button></div>
+    </div>
+  </div>
+
+  <!-- REVIEW PANEL (Recheck Mode) -->
+  <div id="reviewPanel" class="hidden">
+    <div class="card">
+      <div class="card-header"><i class="fas fa-clipboard-list"></i>  REVIEW MODE: Check Your Mistakes</div>
+      <div style="padding: 20px;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+          <span><strong>Question <span id="reviewQno">1</span>/40</strong></span>
+          <button id="closeReviewBtn" class="action-btn" style="background:#ef4444; color:white;">Exit Review</button>
+        </div>
+        <div id="reviewQuestionText" class="q-text"></div>
+        <div id="reviewOptionsList"></div>
+        <div class="action-row">
+          <button id="prevReviewBtn" class="action-btn"><i class="fas fa-chevron-left"></i> Prev</button>
+          <button id="nextReviewBtn" class="action-btn">Next <i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div id="reviewExplanationBox" style="background:#eef2ff; border-radius:24px; padding:16px; margin-top:16px;">
+          <i class="fas fa-graduation-cap"></i> <strong>Explanation:</strong> <span id="reviewExplanation">—</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="resultPanel" class="card hidden"></div>
+</div>
+
+<script>
+  (function(){
+    // -------------------- 40 HARD PHYSICS QUESTIONS (ENGLISH ONLY) --------------------
+    const QUESTIONS = [
+      { text: "A body of mass 2 kg moving with velocity 5 m/s is brought to rest by a constant force. Find the work done.", opts: ["-25 J", "-50 J", "-10 J", "0 J"], correct: 0, correctAns: "-25 J", explanation: "Work done = KE = 0 – (½×2×5²) = -25 J.", hint: "Use change in kinetic energy", cat: "Work-Energy" },
+      { text: "Drift velocity is proportional to:", opts: ["Electric field", "Resistance", "Length", "Area"], correct: 0, correctAns: "Electric field", explanation: "vd = eE/m  E.", hint: "vd = eE/m", cat: "Current Electricity" },
+      { text: "Two charges q and 2q are separated by distance r. Force is F. If distance becomes 2r, force becomes:", opts: ["F/2", "F/4", "F/8", "2F"], correct: 1, correctAns: "F/4", explanation: "Coulomb's law F  1/r²  F/4.", hint: "Inverse square law", cat: "Electrostatics" },
+      { text: "Stopping potential depends on:", opts: ["Intensity", "Frequency", "Work function", "Distance"], correct: 1, correctAns: "Frequency", explanation: "eV = hf – , depends on frequency.", hint: "Photoelectric equation", cat: "Modern Physics" },
+      { text: "Force on a moving charge is maximum when angle is:", opts: ["0°", "45°", "90°", "180°"], correct: 2, correctAns: "90°", explanation: "F = qvB sin, max at 90°.", hint: "sin max = 1", cat: "Magnetism" },
+      { text: "Refractive index = ?", opts: ["sin i / sin r", "sin r / sin i", "tan i / tan r", "cos i / cos r"], correct: 0, correctAns: "sin i / sin r", explanation: "Snell's law.", hint: "Snell's law", cat: "Ray Optics" },
+      { text: "Efficiency of Carnot engine increases when:", opts: ["TH increases", "TC decreases", "Both", "None"], correct: 2, correctAns: "Both", explanation: " = 1 – TC/TH.", hint: " = 1 – TC/TH", cat: "Thermodynamics" },
+      { text: "Time period of simple pendulum depends on:", opts: ["Mass", "Length", "Amplitude", "Velocity"], correct: 1, correctAns: "Length", explanation: "T = 2(L/g).", hint: "T  L", cat: "SHM" },
+      { text: "Speed of wave = ?", opts: ["f/", "f", "/f", "None"], correct: 1, correctAns: "f", explanation: "v = f.", hint: "Wave equation", cat: "Waves" },
+      { text: "p-type semiconductor has:", opts: ["Electrons majority", "Holes majority", "Equal charges", "No charge"], correct: 1, correctAns: "Holes majority", explanation: "Acceptor impurity creates holes.", hint: "Acceptor", cat: "Semiconductor" },
+      { text: "A man walks 4 m/s east in a train moving 10 m/s north. Resultant velocity:", opts: ["6 m/s", "14 m/s", "116 m/s", "10 m/s"], correct: 2, correctAns: "116 m/s", explanation: "(10²+4²)=116", hint: "Pythagoras", cat: "Kinematics" },
+      { text: "Mass m in lift accelerating upward with a. Apparent weight:", opts: ["mg", "m(g-a)", "m(g+a)", "ma"], correct: 2, correctAns: "m(g+a)", explanation: "N = m(g+a)", hint: "Normal reaction", cat: "Laws of Motion" },
+      { text: "Power = Force × Velocity is valid when:", opts: ["Perpendicular", "Parallel", "Opposite", "Any direction"], correct: 1, correctAns: "Parallel", explanation: "P = F·v = Fv cos, max parallel.", hint: "Dot product", cat: "Work Power Energy" },
+      { text: "Escape velocity from Earth depends on:", opts: ["Mass only", "Radius only", "Both M & R", "Height"], correct: 2, correctAns: "Both M & R", explanation: "ve = (2GM/R).", hint: "ve formula", cat: "Gravitation" },
+      { text: "Moment of inertia depends on:", opts: ["Mass", "Shape", "Axis", "All"], correct: 3, correctAns: "All", explanation: "I = mr² depends on mass, shape & axis.", hint: "I = mr²", cat: "Rotational Motion" },
+      { text: "In SHM, acceleration is:", opts: ["Constant", "Zero", " displacement", " velocity"], correct: 2, correctAns: " displacement", explanation: "a = -²x.", hint: "a = -²x", cat: "Oscillation" },
+      { text: "Two waves interfere. Intensity zero when phase diff:", opts: ["0", "", "/2", "2"], correct: 1, correctAns: "", explanation: "Destructive interference at .", hint: " rad", cat: "Waves" },
+      { text: "Capacitance increases when plate separation:", opts: ["Increases", "Decreases", "Same", "Zero"], correct: 1, correctAns: "Decreases", explanation: "C = A/d, C  1/d.", hint: "C  1/d", cat: "Electrostatics" },
+      { text: "Resistance of wire increases if:", opts: ["Length ", "Area ", "Temperature ", "None"], correct: 0, correctAns: "Length ", explanation: "R = L/A, R  L.", hint: "R = L/A", cat: "Current Electricity" },
+      { text: "Magnetic field at center of circular loop:", opts: ["I/2R", "I/R", "I/4R", "IR"], correct: 0, correctAns: "I/2R", explanation: "B = I/2R.", hint: "Standard formula", cat: "Magnetism" },
+      { text: "Assertion: Electric field inside conductor zero. Reason: Charges reside on surface.", opts: ["Both true, R correct", "Both true, R not correct", "A true R false", "Both false"], correct: 0, correctAns: "Both true, R correct", explanation: "Electrostatic equilibrium.", hint: "Gauss law", cat: "Electrostatics" },
+      { text: "v-t graph is straight line parallel to time axis. Motion:", opts: ["Accelerated", "Retarded", "Uniform", "Variable"], correct: 2, correctAns: "Uniform", explanation: "Constant velocity.", hint: "Slope=0", cat: "Kinematics" },
+      { text: "If frequency < threshold frequency, then:", opts: ["Emission", "No emission", "Depends on intensity", "Energy increases"], correct: 1, correctAns: "No emission", explanation: "Photoelectric effect requires hf  .", hint: "Threshold condition", cat: "Modern Physics" },
+      { text: "In isothermal process:", opts: ["T constant", "P constant", "V constant", "Q=0"], correct: 0, correctAns: "T constant", explanation: "Isothermal = constant temperature.", hint: "Iso = same", cat: "Thermodynamics" },
+      { text: "Power of lens increases when focal length:", opts: ["Increases", "Decreases", "Same", "Zero"], correct: 1, correctAns: "Decreases", explanation: "P = 1/f, inversely proportional.", hint: "P = 1/f", cat: "Ray Optics" },
+      { text: "EM waves are:", opts: ["Longitudinal", "Transverse", "Mechanical", "Stationary"], correct: 1, correctAns: "Transverse", explanation: "E  B.", hint: "Transverse nature", cat: "EM Waves" },
+      { text: "AND gate output 1 when:", opts: ["Both 0", "One 1", "Both 1", "None"], correct: 2, correctAns: "Both 1", explanation: "AND truth table.", hint: "1·1=1", cat: "Semiconductor" },
+      { text: "Charge moving parallel to B experiences force:", opts: ["Max", "Zero", "Min", "Infinite"], correct: 1, correctAns: "Zero", explanation: "sin0=0 => F=0.", hint: "F=qvB sin", cat: "Magnetism" },
+      { text: "RMS value depends on:", opts: ["Peak value", "Frequency", "Time", "Resistance"], correct: 0, correctAns: "Peak value", explanation: "Vrms = V/2.", hint: "Vrms formula", cat: "AC Current" },
+      { text: "Binding energy is:", opts: ["Energy to break nucleus", "Energy to form nucleus", "Both", "None"], correct: 2, correctAns: "Both", explanation: "Mass defect energy.", hint: "E=mc²", cat: "Nuclear Physics" },
+      { text: "If radius of wire doubled, resistance becomes:", opts: ["Same", "Half", "One-fourth", "Double"], correct: 2, correctAns: "One-fourth", explanation: "R  1/A, Ar² so R  1/r².", hint: "Area quadruples", cat: "Current Electricity" },
+      { text: "Constant force acts, KE increases linearly with:", opts: ["Velocity", "Displacement", "Time", "Acceleration"], correct: 1, correctAns: "Displacement", explanation: "Work = F·s, KE  displacement.", hint: "Work-energy", cat: "Work Power" },
+      { text: "Electric potential is:", opts: ["Scalar", "Vector", "Both", "None"], correct: 0, correctAns: "Scalar", explanation: "Potential is scalar quantity.", hint: "V = W/q", cat: "Electrostatics" },
+      { text: "Magnetic field around straight conductor ", opts: ["r", "1/r", "r²", "constant"], correct: 1, correctAns: "1/r", explanation: "B = I/2r  1/r.", hint: "Biot-Savart", cat: "Magnetism" },
+      { text: "Plane mirror image is:", opts: ["Real", "Virtual", "Inverted", "Smaller"], correct: 1, correctAns: "Virtual", explanation: "Always virtual and erect.", hint: "Plane mirror", cat: "Optics" },
+      { text: "First law of thermodynamics:", opts: ["Q = U + W", "Work-energy", "Entropy", "Efficiency"], correct: 0, correctAns: "Q = U + W", explanation: "Energy conservation.", hint: "First law", cat: "Thermodynamics" },
+      { text: "Frequency depends on:", opts: ["Source", "Medium", "Velocity", "Wavelength"], correct: 0, correctAns: "Source", explanation: "Source decides frequency.", hint: "f = 1/T", cat: "Waves" },
+      { text: "Induced EMF depends on:", opts: ["Flux change", "Resistance", "Current", "Voltage"], correct: 0, correctAns: "Flux change", explanation: "Faraday's law: || = d/dt.", hint: "d/dt", cat: "EMI" },
+      { text: "Intrinsic semiconductor has:", opts: ["Only e", "Only holes", "Equal e & holes", "No charge"], correct: 2, correctAns: "Equal e & holes", explanation: "ni = pi.", hint: "Intrinsic", cat: "Semiconductor" },
+      { text: "De Broglie wavelength depends on:", opts: ["Mass", "Velocity", "Momentum", "Energy"], correct: 2, correctAns: "Momentum", explanation: " = h/p.", hint: " = h/p", cat: "Dual Nature" }
+    ];
+    const TOTAL = 40;
+    const TEST_CODE = "PHY-HARD-2026";
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzH1r2SCsbNBCO2ae-E0llDwWOHhKy0lnq-lTAoFNZt16Oy21rNMnYCbZTY_efxQ4Sn_w/exec';
+
+    let state = {
+      userName: localStorage.getItem('cuet_physics_user') || '',
+      answers: {},          // index -> option index (0-3)
+      marked: new Set(),
+      visited: new Set(),
+      currentIdx: 0,
+      timeLeft: 3600,
+      timer: null,
+      testActive: false,
+      submitted: false,
+      reviewModeActive: false,
+      reviewData: null      // store userAnswers for review
+    };
+
+    // Helper: render UI based on mode
+    function renderTestInterface() {
+      if (!state.testActive || state.reviewModeActive) return;
+      const q = QUESTIONS[state.currentIdx];
+      if (!q) return;
+      state.visited.add(state.currentIdx);
+      document.getElementById('currentQno').innerText = state.currentIdx+1;
+      document.getElementById('questionText').innerHTML = q.text;
+      document.getElementById('sectionLabel').innerHTML = q.cat;
+      document.getElementById('chapterTag').innerHTML = ` ${q.cat}`;
+      const optsDiv = document.getElementById('optionsList');
+      optsDiv.innerHTML = '';
+      q.opts.forEach((opt, idx) => {
+        const div = document.createElement('div');
+        div.className = `option-item ${state.answers[state.currentIdx] === idx ? 'active-opt' : ''}`;
+        div.innerHTML = `<div class="opt-letter">${String.fromCharCode(65+idx)}</div><div style="flex:1">${opt}</div>`;
+        div.onclick = () => { if(state.testActive && !state.reviewModeActive) { state.answers[state.currentIdx] = idx; renderTestInterface(); updateStats(); persistLocal(); } };
+        optsDiv.appendChild(div);
+      });
+      renderPalette();
+      updateStats();
+    }
+
+    function renderPalette() {
+      const grid = document.getElementById('paletteGrid');
+      if(!grid) return;
+      grid.innerHTML = '';
+      for(let i=0; i<TOTAL; i++) {
+        const btn = document.createElement('div');
+        btn.className = 'pal-num';
+        btn.innerText = i+1;
+        if(state.answers[i] !== undefined) btn.classList.add('pal-answered');
+        else if(state.marked.has(i)) btn.classList.add('pal-marked');
+        else if(state.visited.has(i)) btn.classList.add('pal-visited');
+        if(i === state.currentIdx) btn.classList.add('pal-current');
+        btn.onclick = () => { if(state.testActive && !state.reviewModeActive) { state.currentIdx = i; renderTestInterface(); } };
+        grid.appendChild(btn);
+      }
+    }
+
+    function updateStats() {
+      let att = Object.keys(state.answers).length;
+      document.getElementById('attemptCount').innerText = att;
+      document.getElementById('unansweredCount').innerText = TOTAL - att;
+    }
+
+    function persistLocal() {
+      if(!state.testActive || state.reviewModeActive) return;
+      localStorage.setItem('cuet_physics_progress', JSON.stringify({
+        answers: state.answers, marked: Array.from(state.marked), visited: Array.from(state.visited),
+        currentIdx: state.currentIdx, timeLeft: state.timeLeft, userName: state.userName
+      }));
+    }
+
+    function startTimer() {
+      if(state.timer) clearInterval(state.timer);
+      state.timer = setInterval(() => {
+        if(!state.testActive || state.reviewModeActive) return;
+        if(state.timeLeft <= 0) {
+          clearInterval(state.timer);
+          submitExamAutomatically();
+        } else {
+          state.timeLeft--;
+          let mins = Math.floor(state.timeLeft/60);
+          let secs = state.timeLeft%60;
+          document.getElementById('liveTimer').innerText = `${mins}:${secs.toString().padStart(2,'0')}`;
+          persistLocal();
+        }
+      }, 1000);
+    }
+
+    async function submitExamAutomatically() {
+      if(state.submitted) return;
+      await finalizeSubmission();
+    }
+
+    async function finalizeSubmission() {
+      if(state.submitted) return;
+      state.testActive = false;
+      state.submitted = true;
+      if(state.timer) clearInterval(state.timer);
+      let correct=0, wrong=0;
+      for(let i=0;i<TOTAL;i++) {
+        let ans = state.answers[i];
+        if(ans !== undefined) {
+          ans === QUESTIONS[i].correct ? correct++ : wrong++;
+        }
+      }
+      let score = correct*5 - wrong*1;
+      let accuracy = (correct+wrong)===0?0:((correct/(correct+wrong))*100).toFixed(1);
+      // store review data
+      state.reviewData = { answers: {...state.answers}, score, correct, wrong };
+      localStorage.removeItem('cuet_physics_progress');
+      showResultScreen(score, correct, wrong, accuracy);
+      // optional backend
+      try { await fetch(APPS_SCRIPT_URL, {method:'POST', mode:'no-cors', body:JSON.stringify({ name:state.userName, score, correct, wrong, testCode:TEST_CODE })}); } catch(e) {}
+    }
+
+    function showResultScreen(score, correct, wrong, acc) {
+      document.getElementById('testPanel').classList.add('hidden');
+      const resDiv = document.getElementById('resultPanel');
+      resDiv.classList.remove('hidden');
+      resDiv.innerHTML = `<div class="card-header"> Scorecard</div><div style="padding:24px; text-align:center;"><div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;"><div><h3> Score</h3><span style="font-size:2rem;">${score}</span></div><div><h3> Correct</h3><span style="color:#10b981; font-size:1.8rem;">${correct}</span></div><div><h3> Wrong</h3><span style="color:#ef4444; font-size:1.8rem;">${wrong}</span></div><div><h3> Accuracy</h3><span style="font-size:1.8rem;">${acc}%</span></div></div><div class="action-row"><button id="recheckMistakesBtn" class="action-btn primary-btn"><i class="fas fa-search"></i> Recheck Mistakes</button><button id="pdfReportFinalBtn" class="action-btn"><i class="fas fa-file-pdf"></i> PDF Report</button><button id="newTestBtn" class="action-btn"> New Test</button></div></div>`;
+      document.getElementById('recheckMistakesBtn').onclick = () => openReviewMode();
+      document.getElementById('pdfReportFinalBtn').onclick = () => generatePDFReport(score, correct, wrong, acc);
+      document.getElementById('newTestBtn').onclick = () => location.reload();
+    }
+
+    function openReviewMode() {
+      if(!state.reviewData) return;
+      state.reviewModeActive = true;
+      state.testActive = false;
+      document.getElementById('resultPanel').classList.add('hidden');
+      document.getElementById('testPanel').classList.add('hidden');
+      document.getElementById('reviewPanel').classList.remove('hidden');
+      renderReviewQuestion(0);
+    }
+
+    let reviewIndex = 0;
+    function renderReviewQuestion(idx) {
+      reviewIndex = idx;
+      const q = QUESTIONS[reviewIndex];
+      const userAns = state.reviewData.answers[reviewIndex];
+      const isCorrect = (userAns !== undefined && userAns === q.correct);
+      document.getElementById('reviewQno').innerText = reviewIndex+1;
+      document.getElementById('reviewQuestionText').innerHTML = q.text;
+      const optsDiv = document.getElementById('reviewOptionsList');
+      optsDiv.innerHTML = '';
+      q.opts.forEach((opt, optIdx) => {
+        const div = document.createElement('div');
+        div.className = 'option-item';
+        let additionalClass = '';
+        if(userAns !== undefined && optIdx === userAns) {
+          additionalClass = isCorrect ? 'review-correct' : 'review-wrong';
+        }
+        if(optIdx === q.correct && userAns !== undefined && userAns !== q.correct) {
+          // show correct answer in green border as well
+          div.classList.add('review-correct');
+        } else if(additionalClass) div.classList.add(additionalClass);
+        if(optIdx === q.correct && userAns === undefined) div.classList.add('review-correct');
+        div.innerHTML = `<div class="opt-letter">${String.fromCharCode(65+optIdx)}</div><div style="flex:1">${opt}</div>`;
+        optsDiv.appendChild(div);
+      });
+      let explanation = q.explanation;
+      if(userAns === undefined) explanation = ` Unattempted. Correct answer: ${q.correctAns}. ${q.explanation}`;
+      else if(isCorrect) explanation = ` Your answer was correct! ${q.explanation}`;
+      else explanation = ` Your answer: ${q.opts[userAns]}. Correct: ${q.correctAns}. ${q.explanation}`;
+      document.getElementById('reviewExplanation').innerHTML = explanation;
+    }
+
+    function generatePDFReport(score, correct, wrong, acc) {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      doc.setFontSize(18);
+      doc.text(`CUET Physics Hard Mock Report - ${state.userName}`, 20, 20);
+      doc.setFontSize(12);
+      doc.text(`Score: ${score} | Correct: ${correct} | Wrong: ${wrong} | Accuracy: ${acc}%`, 20, 40);
+      doc.text("Detailed Performance (Mistakes & Explanations):", 20, 60);
+      let y = 70;
+      for(let i=0;i<TOTAL;i++) {
+        const q = QUESTIONS[i];
+        const userAns = state.reviewData.answers[i];
+        if(userAns !== undefined && userAns !== q.correct) {
+          doc.text(`Q${i+1}: ${q.text.substring(0,50)}...`, 20, y); y+=8;
+          doc.text(`   Your: ${q.opts[userAns]} | Correct: ${q.correctAns}`, 20, y); y+=8;
+          doc.text(`   Explanation: ${q.explanation}`, 20, y); y+=8;
+          if(y > 270) { doc.addPage(); y=20; }
+        } else if(userAns === undefined) {
+          doc.text(`Q${i+1}: ${q.text.substring(0,50)}... (Unattempted) Correct: ${q.correctAns}`, 20, y); y+=8;
+          if(y > 270) { doc.addPage(); y=20; }
+        }
+      }
+      doc.save(`Physics_Report_${state.userName}.pdf`);
+    }
+
+    // Event binding & init
+    function init() {
+      const darkToggle = document.getElementById('darkModeToggle');
+      darkToggle.onclick = () => { document.body.classList.toggle('dark'); };
+      document.getElementById('proceedToInstBtn').onclick = () => {
+        let name = document.getElementById('candidateNameField').value.trim();
+        if(!name) { Swal.fire('', 'Enter name/roll number', 'warning'); return; }
+        state.userName = name;
+        localStorage.setItem('cuet_physics_user', name);
+        document.getElementById('headerNameDisplay').innerHTML = `<i class="fas fa-user"></i> ${name.substring(0,15)}`;
+        document.getElementById('welcomePanel').classList.add('hidden');
+        document.getElementById('instructionsPanel').classList.remove('hidden');
+      };
+      document.getElementById('confirmStartExam').onclick = () => {
+        state.testActive = true; state.submitted = false; state.reviewModeActive = false;
+        state.answers = {}; state.marked.clear(); state.visited.clear(); state.currentIdx = 0; state.timeLeft = 3600;
+        if(state.timer) clearInterval(state.timer);
+        localStorage.removeItem('cuet_physics_progress');
+        document.getElementById('instructionsPanel').classList.add('hidden');
+        document.getElementById('testPanel').classList.remove('hidden');
+        document.getElementById('reviewPanel').classList.add('hidden');
+        document.getElementById('resultPanel').classList.add('hidden');
+        startTimer();
+        renderTestInterface();
+      };
+      document.getElementById('backToWelcomeBtn').onclick = () => { document.getElementById('welcomePanel').classList.remove('hidden'); document.getElementById('instructionsPanel').classList.add('hidden'); };
+      document.getElementById('prevQ').onclick = () => { if(state.testActive && !state.reviewModeActive) { if(state.currentIdx>0) { state.currentIdx--; renderTestInterface(); } } };
+      document.getElementById('nextQ').onclick = () => { if(state.testActive && !state.reviewModeActive) { if(state.currentIdx<TOTAL-1) { state.currentIdx++; renderTestInterface(); } } };
+      document.getElementById('markReview').onclick = () => { if(state.testActive) { state.marked.has(state.currentIdx) ? state.marked.delete(state.currentIdx) : state.marked.add(state.currentIdx); renderPalette(); } };
+      document.getElementById('hintBtn').onclick = () => { if(state.testActive) Swal.fire('Hint', QUESTIONS[state.currentIdx].hint, 'info'); };
+      document.getElementById('clearOpt').onclick = () => { if(state.testActive) { delete state.answers[state.currentIdx]; renderTestInterface(); updateStats(); } };
+      document.getElementById('saveAndNext').onclick = () => { if(state.testActive) { if(state.answers[state.currentIdx] !== undefined && state.currentIdx < TOTAL-1) { state.currentIdx++; renderTestInterface(); } else if(state.answers[state.currentIdx] === undefined) Swal.fire('', 'Select an option first', 'warning'); } };
+      document.getElementById('finalSubmit').onclick = () => { if(state.testActive) Swal.fire({title:'Submit?', text:'Final submission', icon:'question', showCancelButton:true}).then(res=>{if(res.isConfirmed) finalizeSubmission();}); };
+      document.getElementById('saveProgressBtn').onclick = () => { persistLocal(); Swal.fire('Saved', 'Progress stored locally', 'success'); };
+      document.getElementById('closeReviewBtn').onclick = () => { state.reviewModeActive = false; document.getElementById('reviewPanel').classList.add('hidden'); showResultScreen(state.reviewData.score, state.reviewData.correct, state.reviewData.wrong, ((state.reviewData.correct/(state.reviewData.correct+state.reviewData.wrong))*100).toFixed(1)); };
+      document.getElementById('prevReviewBtn').onclick = () => { if(reviewIndex>0) renderReviewQuestion(reviewIndex-1); };
+      document.getElementById('nextReviewBtn').onclick = () => { if(reviewIndex<TOTAL-1) renderReviewQuestion(reviewIndex+1); };
+      document.getElementById('viewLeaderboardBtn').onclick = () => Swal.fire('Leaderboard', 'Top performers will appear after submission', 'info');
+      const saved = localStorage.getItem('cuet_physics_progress');
+      if(saved) { document.getElementById('resumeMockBtn').classList.remove('hidden'); document.getElementById('resumeMockBtn').onclick = () => { const d=JSON.parse(saved); state.answers=d.answers; state.marked=new Set(d.marked); state.visited=new Set(d.visited); state.currentIdx=d.currentIdx; state.timeLeft=d.timeLeft; state.userName=d.userName; state.testActive=true; state.submitted=false; document.getElementById('headerNameDisplay').innerHTML = `<i class="fas fa-user"></i> ${state.userName.substring(0,15)}`; document.getElementById('welcomePanel').classList.add('hidden'); document.getElementById('testPanel').classList.remove('hidden'); startTimer(); renderTestInterface(); }; }
+      if(state.userName) document.getElementById('candidateNameField').value = state.userName;
+    }
+    init();
+  })();
+</script>
+</body>
+</html>
